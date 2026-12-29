@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papry's Kitchen — Fresh Food, Custom Cakes & Fast Food Delivery</title>
+    <meta
+      name="description"
+      content="Order freshly steamed momos, custom celebration cakes, crispy fast food, desserts, and party combos from Papry's Kitchen. No sign-in required — fast guest checkout with Cash on Delivery."
+    />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+    <!-- Fonts matching the playful rounded Papry's Kitchen logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+      <div class="container announcement-inner">
+        <span id="announcementText">Freshly made to order • No account needed — just browse, add to cart &amp; order in seconds!</span>
+        <a href="tel:+8801XXXXXXXXX" class="announcement-phone" id="announcementPhone">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+880 1XXX-XXXXXX</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sticky Header (Zero Sign-In / Login Buttons) -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" id="brandLogoLink" aria-label="Papry's Kitchen Home">
+          <img src="./assets/logo.png" alt="Papry's Kitchen logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Papry's Kitchen</span>
+            <span class="brand-tagline">Sale • Custom Cakes • Fast Food</span>
+          </div>
+        </a>
+
+        <form class="search-form" id="searchForm" role="search">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search momos, cakes, wings, combos..."
+            autocomplete="off"
+            aria-label="Search food items"
+          />
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>×</button>
+        </form>
+
+        <div class="header-actions">
+          <button type="button" class="btn-ghost" id="openTrackBtn" aria-label="Track your order">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span class="action-label">Track Order</span>
+          </button>
+
+          <button type="button" class="btn-cart" id="openCartBtn" aria-label="Open shopping cart">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-label">Cart</span>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Quick Navigation Strip -->
+      <nav class="category-nav" aria-label="Product Categories">
+        <div class="container category-nav-inner" id="categoryNavBar">
+          <!-- Populated dynamically -->
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Data source subtle banner (only shown in preview mode) -->
+      <div class="mode-banner" id="modeBanner" hidden>
+        <div class="container mode-banner-inner">
+          <span id="modeBannerText"></span>
+          <button type="button" class="mode-dismiss" id="modeBannerDismiss" aria-label="Dismiss notice">×</button>
+        </div>
+      </div>
+
+      <!-- Hero Banner -->
+      <section class="hero-section">
+        <div class="container hero-card">
+          <div class="hero-content">
+            <p class="hero-kicker">Handmade Daily in Dhaka</p>
+            <h1>Craving Fresh Momos, Custom Cakes &amp; Crispy Bites?</h1>
+            <p class="hero-subtitle">
+              Browse every category, pick your favorites, and check out as a guest in under 30 seconds — no account or sign-in required.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogSection" class="btn-primary" id="heroOrderNowBtn">
+                Order Now
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#customCakeSection" class="btn-secondary" id="heroCakeBtn">
+                Request Custom Cake
+              </a>
+            </div>
+            <div class="hero-highlights">
+              <span><strong>Cash on Delivery</strong> &amp; bKash/Nagad</span>
+              <span class="dot-sep" aria-hidden="true">•</span>
+              <span><strong>No Sign-In</strong> Required</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Browse by Category Strip -->
+      <section class="section category-strip-section" aria-labelledby="categoriesHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="categoriesHeading">Shop by Category</h2>
+              <p class="section-sub">Pick a category to explore fresh homemade items</p>
+            </div>
+            <button type="button" class="link-btn" id="viewAllCategoriesBtn">View All Items</button>
+          </div>
+          <div class="category-grid" id="categoryGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog & Filtering Section (Search / Category Filter / Showcase) -->
+      <section class="section catalog-section" id="catalogSection" aria-labelledby="catalogHeading">
+        <div class="container">
+          <div class="catalog-toolbar">
+            <div>
+              <h2 id="catalogHeading">Popular Picks</h2>
+              <p class="section-sub" id="catalogSub">Freshly prepared favorites ready to order</p>
+            </div>
+            <div class="toolbar-controls">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" class="select-input">
+                <option value="featured">Sort: Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="name_asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter items by category">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Dynamic Product Grid (when filtering/searching) -->
+          <div class="product-grid" id="filteredProductGrid" hidden></div>
+
+          <!-- Category Showcase Sections (Ghorer Bazar style, shown on default "All" view) -->
+          <div id="categoryShowcases"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>No items match your search</h3>
+            <p>Try a different keyword or browse all categories.</p>
+            <button type="button" class="btn-primary" id="resetFiltersBtn">Show All Items</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Cake Inquiry Section -->
+      <section class="section cake-inquiry-section" id="customCakeSection" aria-labelledby="cakeHeading">
+        <div class="container cake-card">
+          <div class="cake-info">
+            <img src="./assets/cat_cakes.jpg" alt="Custom celebration chocolate fudge cake" class="cake-photo" />
+            <div class="cake-info-body">
+              <p class="cake-kicker">Made for Your Celebration</p>
+              <h2 id="cakeHeading">Order a Custom Cake</h2>
+              <p>
+                Birthday, anniversary, or surprise celebration? Tell us your preferred flavor, weight, and date — no account needed. We will call or WhatsApp you to confirm the design.
+              </p>
+              <ul class="cake-perks">
+                <li>1 lb, 2 lb, 3 lb &amp; custom tier options</li>
+                <li>Personalized message &amp; theme colors</li>
+                <li>Fresh cream &amp; Belgian chocolate ganache</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="cake-form" id="cakeInquiryForm" novalidate>
+            <h3>Quick Cake Request</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeName">Your Name *</label>
+                <input type="text" id="cakeName" required placeholder="e.g. Ayesha Rahman" />
+              </div>
+              <div class="form-group">
+                <label for="cakePhone">Mobile Number *</label>
+                <input type="tel" id="cakePhone" required placeholder="01XXXXXXXXX" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeFlavor">Flavor *</label>
+                <input type="text" id="cakeFlavor" required placeholder="e.g. Chocolate Fudge, Red Velvet" />
+              </div>
+              <div class="form-group">
+                <label for="cakeWeight">Weight</label>
+                <select id="cakeWeight" class="select-input full-width">
+                  <option value="1 lb">1 lb</option>
+                  <option value="1.5 lb">1.5 lb</option>
+                  <option value="2 lb">2 lb</option>
+                  <option value="3 lb">3 lb</option>
+                  <option value="Custom Tier">Custom Tier</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeDate">Event Date</label>
+                <input type="date" id="cakeDate" />
+              </div>
+              <div class="form-group">
+                <label for="cakeMessage">Message on Cake</label>
+                <input type="text" id="cakeMessage" placeholder="e.g. Happy Birthday!" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cakeNotes">Design Notes (optional)</label>
+              <textarea id="cakeNotes" rows="2" placeholder="Colors, toppers, or allergies..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width" id="cakeSubmitBtn">
+              Send Cake Request
+            </button>
+            <p class="form-feedback" id="cakeFeedback" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="section trust-section" aria-label="Why order from Papry's Kitchen">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">🥟</div>
+            <div>
+              <h3>Freshly Made</h3>
+              <p>Prepared daily with quality ingredients</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">⚡</div>
+            <div>
+              <h3>No Sign-In Needed</h3>
+              <p>Order directly as a guest in seconds</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">🛵</div>
+            <div>
+              <h3>Fast Delivery</h3>
+              <p>Same-day Dhaka &amp; outside delivery</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">💵</div>
+            <div>
+              <h3>Cash on Delivery</h3>
+              <p>Plus easy bKash &amp; Nagad options</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="./assets/logo.png" alt="Papry's Kitchen" class="footer-logo" />
+            <div>
+              <h3>Papry's Kitchen</h3>
+              <p class="footer-tagline">Sale • Custom Cakes • Fast Food</p>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Delicious handmade momos, custom celebration cakes, crispy snacks, and party combo boxes delivered straight to your door — zero account required.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#catalogSection">Browse Menu</a></li>
+            <li><a href="#customCakeSection">Custom Cakes</a></li>
+            <li><button type="button" class="footer-link-btn" id="footerTrackBtn">Track Order</button></li>
+            <li><button type="button" class="footer-link-btn" id="footerCartBtn">View Cart</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul id="footerContactList">
+            <li>Dhaka, Bangladesh</li>
+            <li>Hotline: <a href="tel:+8801XXXXXXXXX" id="footerPhoneLink">+880 1XXX-XXXXXX</a></li>
+            <li>Email: <a href="mailto:hello@papryskitchen.com" id="footerEmailLink">hello@papryskitchen.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>© <span id="currentYear">2026</span> Papry's Kitchen. All rights reserved.</p>
+          <p>Guest-only storefront • Powered by Supabase</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Slide-Over Drawer -->
+    <div class="overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <h2>Your Cart</h2>
+          <span class="drawer-sub" id="cartDrawerSub">0 items</span>
+        </div>
+        <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close cart">×</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="drawer-footer" id="cartFooter">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotalText">৳0</strong>
+        </div>
+        <p class="drawer-note">Delivery fee calculated at checkout (no login required).</p>
+        <button type="button" class="btn-primary full-width" id="proceedCheckoutBtn" disabled>
+          Proceed to Guest Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="productModalBackdrop" hidden>
+      <div class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+        <button type="button" class="icon-close modal-close" id="closeProductModalBtn" aria-label="Close product details">×</button>
+        <div class="pm-grid" id="productModalContent"></div>
+      </div>
+    </div>
+
+    <!-- Guest Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+      <div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="modal-header">
+          <div>
+            <h2 id="checkoutTitle">Guest Checkout</h2>
+            <p class="modal-sub">No sign-in needed — just tell us where to deliver!</p>
+          </div>
+          <button type="button" class="icon-close" id="closeCheckoutBtn" aria-label="Close checkout">×</button>
+        </div>
+
+        <form id="checkoutForm" class="checkout-body" novalidate>
+          <div class="checkout-grid">
+            <div class="checkout-fields">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="coName">Full Name *</label>
+                  <input type="text" id="coName" required placeholder="e.g. Nusrat Jahan" />
+                </div>
+                <div class="form-group">
+                  <label for="coPhone">Mobile Number *</label>
+                  <input type="tel" id="coPhone" required placeholder="01XXXXXXXXX" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="coAddress">Full Delivery Address *</label>
+                <textarea id="coAddress" rows="2" required placeholder="House, Road, Block, Area, Landmark..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Delivery Zone</label>
+                <div class="radio-cards" id="deliveryZoneOptions"></div>
+              </div>
+
+              <div class="form-group">
+                <label>Payment Method</label>
+                <div class="radio-cards" id="paymentMethodOptions"></div>
+              </div>
+
+              <div class="form-group" id="trxIdGroup" hidden>
+                <label for="coTrxId">Transaction ID (optional)</label>
+                <input type="text" id="coTrxId" placeholder="e.g. BGD9K2L8P" />
+              </div>
+
+              <div class="form-group">
+                <label for="coNote">Order Note (optional)</label>
+                <input type="text" id="coNote" placeholder="Extra spicy sauce, call before arrival, etc." />
+              </div>
+            </div>
+
+            <div class="checkout-summary">
+              <h3>Order Summary</h3>
+              <div class="co-items" id="coItemsList"></div>
+              <div class="co-totals">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="coSubtotal">৳0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery Fee</span>
+                  <span id="coDeliveryFee">৳60</span>
+                </div>
+                <div class="summary-row total-row">
+                  <span>Total Payable</span>
+                  <strong id="coTotal">৳0</strong>
+                </div>
+              </div>
+              <p class="form-error" id="checkoutError" role="alert"></p>
+              <button type="submit" class="btn-primary full-width" id="placeOrderBtn">
+                Confirm Order
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Confirmation view shown after placing order -->
+        <div class="order-success" id="orderSuccessView" hidden></div>
+      </div>
+    </div>
+
+    <!-- Track Order Modal (Guest: Order Code + Phone) -->
+    <div class="modal-backdrop" id="trackModalBackdrop" hidden>
+      <div class="modal-card track-modal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+        <div class="modal-header">
+          <div>
+            <h2 id="trackTitle">Track Your Order</h2>
+            <p class="modal-sub">Enter your order code and phone number — no login needed.</p>
+          </div>
+          <button type="button" class="icon-close" id="closeTrackBtn" aria-label="Close track order">×</button>
+        </div>
+
+        <form id="trackForm" class="track-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trackCode">Order Code *</label>
+              <input type="text" id="trackCode" required placeholder="e.g. PK-26-1042" />
+            </div>
+            <div class="form-group">
+              <label for="trackPhone">Mobile Number *</label>
+              <input type="tel" id="trackPhone" required placeholder="01XXXXXXXXX" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width" id="trackSubmitBtn">Check Status</button>
+        </form>
+        <div id="trackResult" class="track-result"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
